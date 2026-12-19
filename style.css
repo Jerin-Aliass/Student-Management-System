@@ -101,3 +101,332 @@ th {
         overflow-x: auto;
     }
 }
+
+
+.dashboard {
+    margin: 20px 0;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    width: 220px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.card p {
+    font-size: 32px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.recent-section {
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.recent-section h2 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.recent-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.recent-section li {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    color: #555;
+}
+/* Professional Dashboard */
+
+.dashboard {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.card {
+    background: linear-gradient(135deg, #ffffff, #eff6ff);
+    padding: 25px;
+    width: 220px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid #2563eb;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+    color: #475569;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 36px;
+    font-weight: bold;
+    color: #2563eb;
+}
+/* Recently Added Students */
+
+.recent-section {
+    background: #ffffff;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.recent-section h2 {
+    color: #1e293b;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.recent-section li {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+    transition: background 0.2s ease;
+}
+
+.recent-section li:hover {
+    background: #eff6ff;
+}
+/* Button Styling */
+
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+/* Student Table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+th {
+    background: #2563eb;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+tr:hover td {
+    background: #eff6ff;
+}
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .recent-section {
+        padding: 15px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+}
+/* Page Background */
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+/* Main Heading */
+
+h1 {
+    color: #1e3a8a;
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+/* Edit Button - Green */
+
+.edit-btn {
+    background: #16a34a;
+}
+
+.edit-btn:hover {
+    background: #15803d;
+}
+
+/* Delete Button - Red */
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+/* Professional Input Fields */
+
+input {
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s ease;
+    margin: 5px 0;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+/* Main Page Container */
+
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+/* Section Spacing */
+
+.form-section,
+.table-section {
+    margin-bottom: 35px;
+}
+
+.form-section h2,
+.table-section h2 {
+    color: #1e3a8a;
+    margin-bottom: 20px;
+}
+/* Header Design */
+
+header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+header h1 {
+    color: white;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #dbeafe;
+    font-size: 16px;
+}
+/* Footer Design */
+
+footer {
+    background: #1e293b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px;
+    font-size: 14px;
+}
+/* Search and Sort Styling */
+#search,
+#sortStudents {
+    padding: 12px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: #ffffff;
+    color: #333;
+    outline: none;
+    transition: 0.3s;
+}
+
+#search {
+    width: 65%;
+    margin-right: 10px;
+}
+
+#sortStudents {
+    width: 30%;
+    cursor: pointer;
+}
+
+#search:focus,
+#sortStudents:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.25);
+}
+
+#search::placeholder {
+    color: #9ca3af;
+}

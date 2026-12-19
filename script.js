@@ -3,39 +3,62 @@ function saveStudents() {
     localStorage.setItem("students", JSON.stringify(students));
 }
 function editStudent(roll) {
-
     const student = students.find(function(student) {
         return student.roll === roll;
     });
 
     if (student) {
-
         document.getElementById("name").value = student.name;
         document.getElementById("roll").value = student.roll;
         document.getElementById("course").value = student.course;
         document.getElementById("email").value = student.email;
 
-        students = students.filter(function(s) {
-            return s.roll !== roll;
-        });
-
+        editRoll = roll;
+        submitBtn.textContent = "Update Student";
+        cancelBtn.style.display = "inline-block";
     }
-
 }
  function deleteStudent(roll) {
+
+    const confirmDelete = confirm("Are you sure you want to delete this student?");
+
+    if (!confirmDelete) {
+        return;
+    }
+
     students = students.filter(function(student) {
         return student.roll !== roll;
     });
+
     saveStudents();
     displayStudents();
-
 }
 // Get the form and student list from HTML
 const studentForm = document.getElementById("studentForm");
 const studentList = document.getElementById("studentList");
+const submitBtn = document.getElementById("submitBtn");
+const totalStudents = document.getElementById("totalStudents");
+const totalCourses = document.getElementById("totalCourses");
+const recentStudents = document.getElementById("recentStudents");
+const sortStudents = document.getElementById("sortStudents");
+sortStudents.addEventListener("change", function() {
 
+    const searchValue = searchInput.value.toLowerCase();
+
+    const filteredStudents = students.filter(function(student) {
+        return (
+            student.name.toLowerCase().includes(searchValue) ||
+            student.roll.toLowerCase().includes(searchValue) ||
+            student.course.toLowerCase().includes(searchValue)
+        );
+    });
+
+    displayFilteredStudents(filteredStudents);
+
+});
 // Store student records
 let students = JSON.parse(window.localStorage.getItem("students"))||[];
+let editRoll=null;
 function saveStudents() {
     localStorage.setItem("students", JSON.stringify(students));
 }
@@ -50,7 +73,15 @@ studentForm.addEventListener("submit", function(event) {
     const roll = document.getElementById("roll").value;
     const course = document.getElementById("course").value;
     const email = document.getElementById("email").value;
+    // Check for duplicate roll numbers
+const duplicate = students.find(function(s) {
+    return s.roll === roll && s.roll !== editRoll;
+});
 
+if (duplicate) {
+    alert("A student with this roll number already exists!");
+    return;
+}
     // Create a student object
     const student = {
         name: name,
@@ -59,14 +90,23 @@ studentForm.addEventListener("submit", function(event) {
         email: email
     };
 
-    // Add student to the array
+    if (editRoll === null) {
     students.push(student);
-    saveStudents();
-    // Display student records
-    displayStudents();
+} else {
+    const index = students.findIndex(function(s) {
+        return s.roll === editRoll;
+    });
 
-    // Clear the form
-    studentForm.reset();
+    students[index] = student;
+    editRoll = null;
+}
+
+saveStudents();
+displayStudents();
+studentForm.reset();
+submitBtn.textContent = "Add Student";
+cancelBtn.style.display = "none";
+
 
 });
 
@@ -75,7 +115,30 @@ function displayStudents() {
 
     studentList.innerHTML = "";
 
-    students.forEach(function(student) {
+    // Sort students alphabetically (A-Z)
+    const sortedStudents = [...students].sort(function(a, b) {
+
+    const sortValue = sortStudents.value;
+
+    if (sortValue === "az") {
+        return a.name.localeCompare(b.name);
+    }
+
+    if (sortValue === "za") {
+        return b.name.localeCompare(a.name);
+    }
+
+    if (sortValue === "rollAsc") {
+        return a.roll.localeCompare(b.roll, undefined, { numeric: true });
+    }
+
+    if (sortValue === "rollDesc") {
+        return b.roll.localeCompare(a.roll, undefined, { numeric: true });
+    }
+
+});
+
+    sortedStudents.forEach(function(student) {
 
         const row = document.createElement("tr");
 
@@ -85,20 +148,21 @@ function displayStudents() {
             <td>${student.course}</td>
             <td>${student.email}</td>
             <td>
-    <button onclick="editStudent('${student.roll}')">
-        Edit
-    </button>
+                <button class="edit-btn" onclick="editStudent('${student.roll}')">
+                    Edit
+                </button>
 
-    <button onclick="deleteStudent('${student.roll}')">
-        Delete
-    </button>
-</td>
+                <button class="delete-btn" onclick="deleteStudent('${student.roll}')">
+                    Delete
+                </button>
+            </td>
         `;
 
         studentList.appendChild(row);
 
     });
 
+    updateDashboard();
 }
 
 const searchInput = document.getElementById("search");
@@ -125,7 +189,38 @@ function displayFilteredStudents(filteredStudents) {
 
     studentList.innerHTML = "";
 
-    filteredStudents.forEach(function(student) {
+    if (filteredStudents.length === 0) {
+        studentList.innerHTML = `
+            <tr>
+                <td colspan="5">No students found!</td>
+            </tr>
+        `;
+        return;
+    }
+
+    const sortedStudents = [...filteredStudents].sort(function(a, b) {
+
+        const sortValue = sortStudents.value;
+
+        if (sortValue === "az") {
+            return a.name.localeCompare(b.name);
+        }
+
+        if (sortValue === "za") {
+            return b.name.localeCompare(a.name);
+        }
+
+        if (sortValue === "rollAsc") {
+            return a.roll.localeCompare(b.roll, undefined, { numeric: true });
+        }
+
+        if (sortValue === "rollDesc") {
+            return b.roll.localeCompare(a.roll, undefined, { numeric: true });
+        }
+
+    });
+
+    sortedStudents.forEach(function(student) {
 
         const row = document.createElement("tr");
 
@@ -143,3 +238,36 @@ function displayFilteredStudents(filteredStudents) {
 
 }
 displayStudents();
+
+function cancelEdit() {
+    editRoll = null;
+    studentForm.reset();
+    submitBtn.textContent = "Add Student";
+    cancelBtn.style.display = "none";
+}
+
+cancelBtn.addEventListener("click", cancelEdit);
+function updateDashboard() {
+    totalStudents.textContent = students.length; 
+
+    const courses = new Set(
+        students.map(function(student) {
+            return student.course.trim().toLowerCase();
+        })
+    );
+
+    totalCourses.textContent = courses.size;
+    displayRecentStudents();
+}
+function displayRecentStudents() {
+    recentStudents.innerHTML = "";
+
+    const recent = students.slice(-3).reverse();
+
+    recent.forEach(function(student) {
+        const item = document.createElement("li");
+        item.textContent = student.name + " - " + student.course;
+
+        recentStudents.appendChild(item);
+    });
+}

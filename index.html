@@ -19,7 +19,23 @@
 
         <section class="form-section">
             <h2>Add New Student</h2>
+ <div class="dashboard">
 
+    <div class="card">
+        <h3>Total Students</h3>
+        <p id="totalStudents">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Courses</h3>
+        <p id="totalCourses">0</p>
+    </div>
+
+</div>
+         <div class="recent-section">
+    <h2>Recently Added Students</h2>
+    <ul id="recentStudents"></ul>
+</div>  
             <form id="studentForm">
 
                 <input type="text" id="name" placeholder="Student Name" required>
@@ -30,35 +46,46 @@
 
                 <input type="email" id="email" placeholder="Email Address" required>
 
-                <button type="submit">Add Student</button>
+                <button type="submit" id="submitBtn">Add Student</button>
+                <button type="button" id="cancelBtn" style="display: none;">Cancel Edit</button>
 
             </form>
         </section>
 
-        <section class="table-section">
-            <h2>Student Records</h2>
+<section class="table-section">
 
-            <input type="text" id="search" placeholder="Search students...">
+    <h2>Student Records</h2>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Roll Number</th>
-                        <th>Course</th>
-                        <th>Email</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
+    <input type="text" id="search" placeholder="Search students...">
 
-                <tbody id="studentList">
-                </tbody>
-            </table>
+    <select id="sortStudents">
+        <option value="az">Name (A-Z)</option>
+        <option value="za">Name (Z-A)</option>
+        <option value="rollAsc">Roll Number (Low-High)</option>
+        <option value="rollDesc">Roll Number (High-Low)</option>
+    </select>
 
-        </section>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Roll Number</th>
+                <th>Course</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentList"></tbody>
+    </table>
+
+</section>
 
     </main>
-
+    <footer>
+    <p>Student Management System | Built with HTML, CSS & JavaScript</p>
+    <p>© 2026 Student Management System</p>
+</footer>
     <script src="script.js"></script>
 
 </body>
