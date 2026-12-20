@@ -4,6 +4,12 @@ const studentList = document.getElementById("studentList");
 const submitBtn = document.getElementById("submitBtn");
 const cancelBtn = document.getElementById("cancelBtn");
 
+const nameInput = document.getElementById("name");
+const rollInput = document.getElementById("roll");
+const courseInput = document.getElementById("course");
+const admissionYearInput = document.getElementById("admissionYear");
+const emailInput = document.getElementById("email");
+
 const totalStudents = document.getElementById("totalStudents");
 const totalCourses = document.getElementById("totalCourses");
 
@@ -16,6 +22,7 @@ const exportBtn = document.getElementById("exportBtn");
 const importBtn = document.getElementById("importBtn");
 const importFile = document.getElementById("importFile");
 const clearAllBtn = document.getElementById("clearAllBtn");
+
 const studentModal = document.getElementById("studentModal");
 const closeModal = document.getElementById("closeModal");
 
@@ -35,14 +42,17 @@ studentForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    const name = document.getElementById("name").value.trim();
-    const roll = document.getElementById("roll").value.trim();
-    const course = document.getElementById("course").value.trim();
-    const email = document.getElementById("email").value.trim();
-    if (!name || !roll || !course || !email) {
-    alert("Please fill in all fields correctly!");
-    return;
-}
+    const name = nameInput.value.trim();
+    const roll = rollInput.value.trim();
+    const course = courseInput.value.trim();
+    const admissionYear = admissionYearInput.value.trim();
+    const email = emailInput.value.trim();
+
+    if (!name || !roll || !course || !admissionYear || !email) {
+        alert("Please fill in all fields correctly!");
+        return;
+    }
+
     // Check duplicate roll number
     const duplicate = students.find(function(student) {
         return (
@@ -60,6 +70,7 @@ studentForm.addEventListener("submit", function(event) {
         name: name,
         roll: roll,
         course: course,
+        admissionYear: admissionYear,
         email: email
     };
 
@@ -99,10 +110,11 @@ function editStudent(roll) {
 
     if (!student) return;
 
-    document.getElementById("name").value = student.name;
-    document.getElementById("roll").value = student.roll;
-    document.getElementById("course").value = student.course;
-    document.getElementById("email").value = student.email;
+    nameInput.value = student.name;
+    rollInput.value = student.roll;
+    courseInput.value = student.course;
+    admissionYearInput.value = student.admissionYear || "";
+    emailInput.value = student.email;
 
     editRoll = roll;
 
@@ -169,58 +181,73 @@ function displayStudents() {
         return (
             student.name.toLowerCase().includes(searchValue) ||
             student.roll.toLowerCase().includes(searchValue) ||
-            student.course.toLowerCase().includes(searchValue)
+            student.course.toLowerCase().includes(searchValue) ||
+            String(student.admissionYear || "").includes(searchValue)
         );
 
     });
 
+
     // Sort students
     filteredStudents.sort(function(a, b) {
 
-    const sortValue = sortStudents.value;
+        const sortValue = sortStudents.value;
 
-    if (sortValue === "az") {
-        return a.name.localeCompare(b.name);
-    }
+        if (sortValue === "az") {
+            return a.name.localeCompare(b.name);
+        }
 
-    if (sortValue === "za") {
-        return b.name.localeCompare(a.name);
-    }
+        if (sortValue === "za") {
+            return b.name.localeCompare(a.name);
+        }
 
-    if (sortValue === "rollAsc") {
-        return a.roll.localeCompare(b.roll, undefined, {
-            numeric: true
-        });
-    }
+        if (sortValue === "rollAsc") {
+            return a.roll.localeCompare(b.roll, undefined, {
+                numeric: true
+            });
+        }
 
-    if (sortValue === "rollDesc") {
-        return b.roll.localeCompare(a.roll, undefined, {
-            numeric: true
-        });
-    }
+        if (sortValue === "rollDesc") {
+            return b.roll.localeCompare(a.roll, undefined, {
+                numeric: true
+            });
+        }
 
-    if (sortValue === "recent") {
-        return students.indexOf(b) - students.indexOf(a);
-    }
+        if (sortValue === "admissionAsc") {
+            return Number(a.admissionYear || 0) -
+                   Number(b.admissionYear || 0);
+        }
 
-    return 0;
-});
+        if (sortValue === "admissionDesc") {
+            return Number(b.admissionYear || 0) -
+                   Number(a.admissionYear || 0);
+        }
+
+        if (sortValue === "recent") {
+            return students.indexOf(b) - students.indexOf(a);
+        }
+
+        return 0;
+    });
+
+
     // Show message if no students found
     if (filteredStudents.length === 0) {
 
-    studentList.innerHTML = `
-        <tr>
-            <td colspan="5" style="padding: 30px; text-align: center; color: #64748b;">
-                No student records found.
-                <br>
-                <small>Add a new student to get started!</small>
-            </td>
-        </tr>
-    `;
+        studentList.innerHTML = `
+            <tr>
+                <td colspan="6" style="padding: 30px; text-align: center; color: #64748b;">
+                    No student records found.
+                    <br>
+                    <small>Add a new student to get started!</small>
+                </td>
+            </tr>
+        `;
 
-    updateDashboard();
-    return;
-}
+        updateDashboard();
+        return;
+    }
+
 
     // Create student rows
     filteredStudents.forEach(function(student) {
@@ -230,13 +257,16 @@ function displayStudents() {
         const nameCell = document.createElement("td");
         const rollCell = document.createElement("td");
         const courseCell = document.createElement("td");
+        const admissionYearCell = document.createElement("td");
         const emailCell = document.createElement("td");
         const actionCell = document.createElement("td");
 
         nameCell.textContent = student.name;
         rollCell.textContent = student.roll;
         courseCell.textContent = student.course;
+        admissionYearCell.textContent = student.admissionYear || "—";
         emailCell.textContent = student.email;
+
 
         // View button
         const viewBtn = document.createElement("button");
@@ -248,6 +278,7 @@ function displayStudents() {
             viewStudent(student.roll);
         });
 
+
         // Edit button
         const editBtn = document.createElement("button");
         editBtn.textContent = "Edit";
@@ -257,6 +288,7 @@ function displayStudents() {
         editBtn.addEventListener("click", function() {
             editStudent(student.roll);
         });
+
 
         // Delete button
         const deleteBtn = document.createElement("button");
@@ -268,6 +300,7 @@ function displayStudents() {
             deleteStudent(student.roll);
         });
 
+
         actionCell.appendChild(viewBtn);
         actionCell.appendChild(editBtn);
         actionCell.appendChild(deleteBtn);
@@ -275,6 +308,7 @@ function displayStudents() {
         row.appendChild(nameCell);
         row.appendChild(rollCell);
         row.appendChild(courseCell);
+        row.appendChild(admissionYearCell);
         row.appendChild(emailCell);
         row.appendChild(actionCell);
 
@@ -298,7 +332,7 @@ function updateDashboard() {
     );
 
     totalCourses.textContent = courses.size;
-    
+
     displayRecentStudents();
 }
 
@@ -333,6 +367,13 @@ function viewStudent(roll) {
     document.getElementById("profileName").textContent = student.name;
     document.getElementById("profileRoll").textContent = student.roll;
     document.getElementById("profileCourse").textContent = student.course;
+
+    const profileAdmissionYear = document.getElementById("profileAdmissionYear");
+
+    if (profileAdmissionYear) {
+        profileAdmissionYear.textContent = student.admissionYear || "—";
+    }
+
     document.getElementById("profileEmail").textContent = student.email;
 
     studentModal.style.display = "flex";
@@ -364,10 +405,12 @@ exportBtn.addEventListener("click", function() {
         return (
             student.name.toLowerCase().includes(searchValue) ||
             student.roll.toLowerCase().includes(searchValue) ||
-            student.course.toLowerCase().includes(searchValue)
+            student.course.toLowerCase().includes(searchValue) ||
+            String(student.admissionYear || "").includes(searchValue)
         );
 
     });
+
 
     // Apply the selected sorting order
     const sortValue = sortStudents.value;
@@ -394,6 +437,16 @@ exportBtn.addEventListener("click", function() {
             });
         }
 
+        if (sortValue === "admissionAsc") {
+            return Number(a.admissionYear || 0) -
+                   Number(b.admissionYear || 0);
+        }
+
+        if (sortValue === "admissionDesc") {
+            return Number(b.admissionYear || 0) -
+                   Number(a.admissionYear || 0);
+        }
+
         if (sortValue === "recent") {
             return students.indexOf(b) - students.indexOf(a);
         }
@@ -401,12 +454,13 @@ exportBtn.addEventListener("click", function() {
         return 0;
     });
 
+
     if (exportStudents.length === 0) {
         alert("No matching students to export!");
         return;
     }
 
-    let csv = "Name,Roll Number,Course,Email\n";
+    let csv = "Name,Roll Number,Course,Year of Admission,Email\n";
 
     exportStudents.forEach(function(student) {
 
@@ -414,6 +468,7 @@ exportBtn.addEventListener("click", function() {
             student.name,
             student.roll,
             student.course,
+            student.admissionYear || "",
             student.email
         ];
 
@@ -437,6 +492,7 @@ exportBtn.addEventListener("click", function() {
     URL.revokeObjectURL(link.href);
 
 });
+
 
 // Open CSV file picker
 importBtn.addEventListener("click", function() {
@@ -472,7 +528,17 @@ importFile.addEventListener("change", function() {
             const name = values[0].trim();
             const roll = values[1].trim();
             const course = values[2].trim();
-            const email = values[3].trim();
+
+            let admissionYear = "";
+            let email = "";
+
+            // Support both old and new CSV files
+            if (values.length >= 5) {
+                admissionYear = values[3].trim();
+                email = values[4].trim();
+            } else {
+                email = values[3].trim();
+            }
 
             if (!name || !roll || !course || !email) return;
 
@@ -486,6 +552,7 @@ importFile.addEventListener("change", function() {
                     name: name,
                     roll: roll,
                     course: course,
+                    admissionYear: admissionYear,
                     email: email
                 });
 
@@ -506,7 +573,7 @@ importFile.addEventListener("change", function() {
 });
 
 
-// Initial display
+// Clear all students
 clearAllBtn.addEventListener("click", function() {
 
     if (students.length === 0) {
@@ -514,9 +581,12 @@ clearAllBtn.addEventListener("click", function() {
         return;
     }
 
-    const confirmClear = confirm("Are you sure you want to delete ALL student records? This cannot be undone.");
+    const confirmClear = confirm(
+        "Are you sure you want to delete ALL student records? This cannot be undone."
+    );
 
     if (confirmClear) {
+
         students = [];
         localStorage.removeItem("students");
         editRoll = null;
@@ -531,4 +601,7 @@ clearAllBtn.addEventListener("click", function() {
     }
 
 });
+
+
+// Initial display
 displayStudents();

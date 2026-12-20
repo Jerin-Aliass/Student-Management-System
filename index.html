@@ -71,6 +71,14 @@
     minlength="2"
     required
 >
+<input
+    type="number"
+    id="admissionYear"
+    placeholder="Year of Admission"
+    min="2000"
+    max="2099"
+    required
+>
 
                 <input
     type="email"
@@ -118,6 +126,8 @@
                 <input type="text" id="search" placeholder="Search students...">
 
                <select id="sortStudents">
+    <option value="admissionAsc">Admission Year (Oldest First)</option>
+    <option value="admissionDesc">Admission Year (Newest First)</option>
     <option value="az">Name (A–Z)</option>
     <option value="za">Name (Z–A)</option>
     <option value="rollAsc">Roll Number (Low–High)</option>
@@ -138,6 +148,7 @@
                 <th>Roll Number</th>
                 <th>Course</th>
                 <th>Email</th>
+                <th>Year of Admission</th>
                 <th>Action</th>
             </tr>
         </thead>
@@ -166,7 +177,9 @@
                     <p><strong>Roll Number:</strong> <span id="profileRoll"></span></p>
 
                     <p><strong>Course:</strong> <span id="profileCourse"></span></p>
-
+                    
+                    <p>Year of Admission: <span id="profileAdmissionYear"></span></p>
+                    
                     <p><strong>Email:</strong> <span id="profileEmail"></span></p>
 
                 </div>
