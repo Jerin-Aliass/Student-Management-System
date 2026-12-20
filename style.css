@@ -57,7 +57,7 @@ input {
 }
 
 button {
-    background-color: #2563eb;
+    background-color: #172554;
     color: white;
     border: none;
     padding: 12px 20px;
@@ -129,7 +129,7 @@ th {
 .card p {
     font-size: 32px;
     font-weight: bold;
-    color: #2563eb;
+    color: #172554;
 }
 
 .recent-section {
@@ -170,7 +170,7 @@ th {
     width: 220px;
     border-radius: 15px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-    border-left: 5px solid #2563eb;
+    border-left: 5px solid #172554;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -188,7 +188,7 @@ th {
 .card p {
     font-size: 36px;
     font-weight: bold;
-    color: #2563eb;
+    color: #172554;
 }
 /* Recently Added Students */
 
@@ -222,7 +222,7 @@ button {
     padding: 10px 18px;
     border: none;
     border-radius: 8px;
-    background: #2563eb;
+    background: #172554;
     color: white;
     font-size: 14px;
     cursor: pointer;
@@ -249,7 +249,7 @@ table {
 }
 
 th {
-    background: #2563eb;
+    background: #172554;
     color: white;
     padding: 15px;
     text-align: left;
@@ -338,7 +338,7 @@ input {
 }
 
 input:focus {
-    border-color: #2563eb;
+    border-color: #172554;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 /* Main Page Container */
@@ -366,7 +366,7 @@ main {
 /* Header Design */
 
 header {
-    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    background: linear-gradient(135deg, #020617, #172554);
     color: white;
     text-align: center;
     padding: 35px 20px;
@@ -387,11 +387,15 @@ header p {
 /* Footer Design */
 
 footer {
-    background: #1e293b;
+    background: linear-gradient(135deg, #020617, #172554);
     color: white;
     text-align: center;
-    padding: 20px;
-    margin-top: 40px;
+    padding: 25px;
+    margin: 40px auto 20px;
+    width: 90%;
+    max-width: 1200px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
 }
 
 footer p {
@@ -423,10 +427,249 @@ footer p {
 
 #search:focus,
 #sortStudents:focus {
-    border-color: #2563eb;
+    border-color: #172554;
     box-shadow: 0 0 5px rgba(37, 99, 235, 0.25);
 }
 
 #search::placeholder {
     color: #9ca3af;
+}
+#exportBtn {
+    background-color: #172554;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 12px 0;
+    transition: 0.3s;
+}
+
+#exportBtn:hover {
+    background-color: #1d4ed8;
+}
+#importBtn {
+    background-color: #16a34a;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 12px 0;
+    transition: 0.3s;
+}
+
+#importBtn:hover {
+    background-color: #15803d;
+}
+
+
+.record-controls {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#search {
+    width: 300px;
+    max-width: 60%;
+}
+
+#sortStudents {
+    width: 190px;
+}
+
+@media (max-width: 600px) {
+    .record-actions {
+        gap: 10px;
+    }
+
+    .record-controls {
+        flex-wrap: wrap;
+    }
+
+    #search {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #sortStudents {
+        width: 100%;
+    }
+}
+
+
+#exportBtn {
+    margin-right: auto;
+}
+
+#importBtn {
+    margin-left: auto;
+}
+/* Student Profile Popup */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: #172554;
+}
+
+.profile-details p {
+    margin: 15px 0;
+    color: #333;
+    font-size: 15px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 26px;
+    cursor: pointer;
+    color: #666;
+}
+
+.close-modal:hover {
+    color: #dc2626;
+}
+/* Centre Action Buttons */
+td:last-child {
+    text-align: center;
+    vertical-align: middle;
+}
+
+td:last-child button {
+    margin: 4px;
+    display: inline-block;
+    vertical-align: middle;
+}
+#studentForm {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+#studentForm input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+}
+
+#studentForm input:focus {
+    border-color: #172554;
+    box-shadow: 0 0 0 3px rgba(23, 37, 84, 0.12);
+}
+
+#studentForm button {
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#submitBtn {
+    background: #172554;
+    color: white;
+}
+
+#submitBtn:hover {
+    background: #0f172a;
+}
+
+#cancelBtn {
+    background:  #172554;
+    color: white;
+}
+
+#cancelBtn:hover {
+    background: #0f172a;
+}
+
+@media (max-width: 600px) {
+    #studentForm {
+        grid-template-columns: 1fr;
+    }
+}
+#exportBtn:hover {
+    background-color: #0f172a;
+    color: white;
+}
+button[onclick^="viewStudent"] {
+    background-color: #2563eb;
+    color: white;
+}
+
+button[onclick^="viewStudent"]:hover {
+    background-color: #1d4ed8;
+}
+/* Mobile-friendly Student Table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-container table {
+    min-width: 750px;
+    width: 100%;
+    border-collapse: collapse;
+}
+.record-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    width: 100%;
+    margin: 15px 0 20px;
+}
+
+#exportBtn {
+    justify-self: start;
+}
+
+#importBtn {
+    justify-self: center;
+}
+
+#clearAllBtn {
+    justify-self: end;
 }
