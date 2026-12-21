@@ -1,3 +1,9 @@
+/* ==========================================
+   STUDENTHUB - MODERN DESIGN
+========================================== */
+
+
+/* GENERAL */
 
 * {
     margin: 0;
@@ -6,227 +12,321 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f1f5f9;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fc;
     color: #1e293b;
+    line-height: 1.5;
 }
 
-header {
-    background-color: #1e3a8a;
+
+/* APP LAYOUT */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: #111827;
     color: white;
+    padding: 32px 18px;
+    box-shadow: 4px 0 20px rgba(15, 23, 42, 0.08);
+}
+
+.sidebar h2 {
+    color: #ffffff;
     text-align: center;
-    padding: 30px;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 45px;
+}
+
+.nav-btn {
+    display: block;
+    width: 100%;
+    padding: 15px 17px;
+    margin-bottom: 10px;
+    background: transparent;
+    color: #aab5c5;
+    text-align: left;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.nav-btn:hover {
+    background: #263449;
+    color: white;
+    transform: translateX(3px);
+}
+
+.nav-btn.active {
+    background: #2563eb;
+    color: white;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+    transform: none;
+}
+
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* HEADER */
+
+header {
+    background: #ffffff;
+    color: #1e293b;
+    padding: 28px 38px;
+    border-bottom: 1px solid #e8edf5;
 }
 
 header h1 {
-    margin-bottom: 10px;
+    color: #172554;
+    font-size: 27px;
+    font-weight: 750;
+    margin-bottom: 5px;
+    text-align: left;
 }
+
+header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
 
 main {
-    width: 90%;
-    max-width: 1100px;
-    margin: 30px auto;
-}
-
-.form-section,
-.table-section {
-    background-color: white;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-}
-
-h2 {
-    margin-bottom: 20px;
-    color: #1e3a8a;
-}
-
-form {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-input {
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 15px;
-    width: 100%;
-}
-
-button {
-    background-color: #172554;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 15px;
-}
-
-button:hover {
-    background-color: #1d4ed8;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-}
-
-th,
-td {
-    padding: 14px;
-    text-align: left;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-th {
-    background-color: #eff6ff;
-    color: #1e3a8a;
-}
-
-#search {
-    max-width: 350px;
-}
-
-@media (max-width: 650px) {
-    form {
-        grid-template-columns: 1fr;
-    }
-
-    .table-section {
-        overflow-x: auto;
-    }
-}
-
-
-.dashboard {
-    margin: 20px 0;
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-    flex-wrap: wrap;
-    align-items: flex-start;
-}
-
-.card {
-    background: white;
-    padding: 20px;
-    width: 220px;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    text-align: center;
-}
-
-.card h3 {
-    margin-bottom: 10px;
-    color: #555;
-}
-
-.card p {
-    font-size: 32px;
-    font-weight: bold;
-    color: #172554;
-}
-
-.recent-section {
-    background: white;
-    padding: 20px;
-    margin: 20px 0;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-.recent-section h2 {
-    color: #333;
-    margin-bottom: 15px;
-}
-
-.recent-section ul {
-    list-style: none;
+    width: 94%;
+    max-width: 1450px;
+    margin: 35px auto;
     padding: 0;
 }
 
-.recent-section li {
-    padding: 12px;
-    border-bottom: 1px solid #eee;
-    color: #555;
+
+/* PAGE NAVIGATION */
+
+.page {
+    display: none;
 }
-/* Professional Dashboard */
+
+.page.active {
+    display: block;
+    animation: pageFade 0.3s ease;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* HEADINGS */
+
+main h1 {
+    color: #172554;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #172554;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #334155;
+}
+
+
+/* ==========================================
+   DASHBOARD
+========================================== */
 
 .dashboard {
     display: flex;
     gap: 25px;
     flex-wrap: wrap;
-    margin: 25px 0;
+    margin: 30px 0;
 }
 
 .card {
-    background: linear-gradient(135deg, #ffffff, #eff6ff);
-    padding: 25px;
-    width: 220px;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-    border-left: 5px solid #172554;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex: 1;
+    min-width: 220px;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e8edf5;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+    transition: all 0.3s ease;
 }
 
 .card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.09);
 }
 
 .card h3 {
-    color: #475569;
-    font-size: 16px;
-    margin-bottom: 12px;
+    font-size: 15px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 15px;
 }
 
 .card p {
-    font-size: 36px;
-    font-weight: bold;
-    color: #172554;
+    font-size: 40px;
+    font-weight: 800;
+    color: #2563eb;
 }
-/* Recently Added Students */
+
+
+/* RECENT STUDENTS */
 
 .recent-section {
-    background: #ffffff;
-    padding: 25px;
-    margin: 25px 0;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    background: white;
+    padding: 28px;
+    margin: 28px 0;
+    border-radius: 16px;
+    border: 1px solid #e8edf5;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
 }
 
 .recent-section h2 {
-    color: #1e293b;
-    font-size: 21px;
     margin-bottom: 18px;
 }
 
+.recent-section ul {
+    list-style: none;
+}
+
 .recent-section li {
-    padding: 15px;
-    border-bottom: 1px solid #e2e8f0;
+    padding: 16px;
+    border-bottom: 1px solid #edf0f5;
     color: #475569;
-    transition: background 0.2s ease;
+    transition: 0.2s;
+}
+
+.recent-section li:last-child {
+    border-bottom: none;
 }
 
 .recent-section li:hover {
-    background: #eff6ff;
+    background: #f5f8ff;
+    padding-left: 22px;
 }
-/* Button Styling */
+
+
+/* ==========================================
+   SECTIONS
+========================================== */
+
+.form-section,
+.table-section,
+.filter-section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 28px;
+    border-radius: 16px;
+    border: 1px solid #e8edf5;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+.form-section h2,
+.table-section h2 {
+    color: #172554;
+    margin-bottom: 22px;
+    font-size: 20px;
+}
+
+
+/* ==========================================
+   STUDENT FORM
+========================================== */
+
+#studentForm {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 28px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+
+/* ==========================================
+   INPUTS AND SELECTS
+========================================== */
+
+input,
+select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #dbe2ec;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #ffffff;
+    color: #334155;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+input:hover,
+select:hover {
+    border-color: #94a3b8;
+}
+
+input:focus,
+select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.10);
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
 
 button {
-    padding: 10px 18px;
+    padding: 12px 19px;
     border: none;
-    border-radius: 8px;
-    background: #172554;
+    border-radius: 9px;
+    background: #2563eb;
     color: white;
     font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
     cursor: pointer;
-    transition: 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 button:hover {
@@ -237,76 +337,31 @@ button:hover {
 button:active {
     transform: scale(0.97);
 }
-/* Student Table */
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+#studentForm button {
+    font-weight: 600;
 }
 
-th {
-    background: #172554;
-    color: white;
-    padding: 15px;
-    text-align: left;
+#submitBtn {
+    background: #2563eb;
 }
 
-td {
-    padding: 13px 15px;
-    border-bottom: 1px solid #e2e8f0;
-    color: #475569;
+#submitBtn:hover {
+    background: #1d4ed8;
 }
 
-tr:hover td {
-    background: #eff6ff;
-}
-/* Mobile Responsive Design */
-
-@media (max-width: 768px) {
-
-    .dashboard {
-        flex-direction: column;
-    }
-
-    .card {
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .recent-section {
-        padding: 15px;
-    }
-
-    table {
-        font-size: 12px;
-    }
-
-    th, td {
-        padding: 8px;
-    }
-
-}
-/* Page Background */
-
-body {
-    background: #f1f5f9;
-    color: #1e293b;
-    font-family: Arial, sans-serif;
+#cancelBtn {
+    background: #64748b;
 }
 
-/* Main Heading */
-
-h1 {
-    color: #1e3a8a;
-    text-align: center;
-    font-size: 32px;
-    margin-bottom: 25px;
+#cancelBtn:hover {
+    background: #475569;
 }
-/* Edit Button - Green */
+
+
+/* ==========================================
+   EDIT, DELETE AND VIEW
+========================================== */
 
 .edit-btn {
     background: #16a34a;
@@ -316,360 +371,841 @@ h1 {
     background: #15803d;
 }
 
-/* Delete Button - Red */
-
 .delete-btn {
-    background: #dc2626;
+    background: #ef4444;
 }
 
 .delete-btn:hover {
-    background: #b91c1c;
-}
-/* Professional Input Fields */
-
-input {
-    padding: 12px 15px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    outline: none;
-    font-size: 14px;
-    transition: 0.3s ease;
-    margin: 5px 0;
+    background: #dc2626;
 }
 
-input:focus {
-    border-color: #172554;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-}
-/* Main Page Container */
-
-main {
-    max-width: 1200px;
-    margin: 30px auto;
-    padding: 30px;
-    background: #ffffff;
-    border-radius: 18px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
-}
-/* Section Spacing */
-
-.form-section,
-.table-section {
-    margin-bottom: 35px;
+.view-btn {
+    background: #2563eb;
 }
 
-.form-section h2,
-.table-section h2 {
-    color: #1e3a8a;
-    margin-bottom: 20px;
-}
-/* Header Design */
-
-header {
-    background: linear-gradient(135deg, #020617, #172554);
-    color: white;
-    text-align: center;
-    padding: 35px 20px;
-    border-radius: 0 0 20px 20px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+.view-btn:hover {
+    background: #1d4ed8;
 }
 
-header h1 {
-    color: white;
-    font-size: 32px;
-    margin-bottom: 10px;
-}
 
-header p {
-    color: #dbeafe;
-    font-size: 16px;
-}
-/* Footer Design */
-
-footer {
-    background: linear-gradient(135deg, #020617, #172554);
-    color: white;
-    text-align: center;
-    padding: 25px;
-    margin: 40px auto 20px;
-    width: 90%;
-    max-width: 1200px;
-    border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
-}
-
-footer p {
-    margin: 5px;
-    font-size: 14px;
-}
-/* Search and Sort Styling */
-#search,
-#sortStudents {
-    padding: 12px 15px;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    font-size: 15px;
-    background-color: #ffffff;
-    color: #333;
-    outline: none;
-    transition: 0.3s;
-}
-
-#search {
-    width: 65%;
-    margin-right: 10px;
-}
-
-#sortStudents {
-    width: 30%;
-    cursor: pointer;
-}
-
-#search:focus,
-#sortStudents:focus {
-    border-color: #172554;
-    box-shadow: 0 0 5px rgba(37, 99, 235, 0.25);
-}
-
-#search::placeholder {
-    color: #9ca3af;
-}
-#exportBtn {
-    background-color: #172554;
-    color: white;
-    padding: 11px 18px;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    margin: 12px 0;
-    transition: 0.3s;
-}
-
-#exportBtn:hover {
-    background-color: #1d4ed8;
-}
-#importBtn {
-    background-color: #16a34a;
-    color: white;
-    padding: 11px 18px;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    margin: 12px 0;
-    transition: 0.3s;
-}
-
-#importBtn:hover {
-    background-color: #15803d;
-}
-
+/* ==========================================
+   RECORD CONTROLS
+========================================== */
 
 .record-controls {
     display: flex;
-    justify-content: flex-start;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
+    gap: 14px;
+    margin: 22px 0;
 }
 
 #search {
-    width: 300px;
-    max-width: 60%;
+    max-width: 350px;
 }
 
 #sortStudents {
-    width: 190px;
-}
-
-@media (max-width: 600px) {
-    .record-actions {
-        gap: 10px;
-    }
-
-    .record-controls {
-        flex-wrap: wrap;
-    }
-
-    #search {
-        width: 100%;
-        max-width: 100%;
-    }
-
-    #sortStudents {
-        width: 100%;
-    }
+    max-width: 260px;
 }
 
 
-#exportBtn {
-    margin-right: auto;
+/* ==========================================
+   RECORD ACTIONS
+========================================== */
+
+.record-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
 }
 
 #importBtn {
-    margin-left: auto;
+    background: #16a34a;
 }
-/* Student Profile Popup */
+
+#importBtn:hover {
+    background: #15803d;
+}
+
+#clearAllBtn {
+    background: #ef4444;
+}
+
+#clearAllBtn:hover {
+    background: #dc2626;
+}
+
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #e8edf5;
+}
+
+table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #172554;
+    color: white;
+    padding: 17px 16px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid #edf0f5;
+    color: #475569;
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover td {
+    background: #f5f8ff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+td:last-child {
+    white-space: nowrap;
+}
+
+td:last-child button {
+    margin: 3px;
+    padding: 9px 13px;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   FILTER SECTION
+========================================== */
+
+.filter-section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 28px;
+    border-radius: 16px;
+    border: 1px solid #e8edf5;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+.filter-group {
+    margin-bottom: 24px;
+}
+
+.filter-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #334155;
+    font-size: 14px;
+}
+
+.filter-group input,
+.filter-group select {
+    margin-bottom: 8px;
+}
+
+
+/* ROLL NUMBER RANGE */
+
+#rollRangeFields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+
+/* ADMISSION YEAR INPUTS */
+
+#yearSingleField {
+    display: none;
+    margin-top: 12px;
+}
+
+#yearRangeFields {
+    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+#yearSingleField input,
+#yearRangeFields input {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   FILTER BUTTONS
+========================================== */
+
+.filter-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+#applyFilters {
+    background: #2563eb;
+}
+
+#applyFilters:hover {
+    background: #1d4ed8;
+}
+
+#resetFilters {
+    background: #64748b;
+}
+
+#resetFilters:hover {
+    background: #475569;
+}
+
+#filterPage #exportBtn {
+    background: #16a34a;
+    margin: 0 0 0 auto;
+}
+
+#filterPage #exportBtn:hover {
+    background: #15803d;
+}
+
+
+/* FILTER TABLE */
+
+#filterPage .table-container {
+    margin-top: 25px;
+}
+
+
+/* ==========================================
+   STUDENT PROFILE MODAL
+========================================== */
+
 .modal {
     display: none;
     position: fixed;
     z-index: 1000;
-    left: 0;
-    top: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
+    background: rgba(15, 23, 42, 0.65);
     justify-content: center;
     align-items: center;
+    padding: 20px;
 }
 
 .modal-content {
     background: white;
-    padding: 30px;
+    padding: 32px;
     width: 90%;
-    max-width: 450px;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    max-width: 460px;
+    border-radius: 18px;
     position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
 }
 
 .modal-content h2 {
-    margin-bottom: 20px;
     color: #172554;
+    margin-bottom: 25px;
 }
 
 .profile-details p {
-    margin: 15px 0;
-    color: #333;
+    margin: 17px 0;
+    color: #475569;
     font-size: 15px;
+    overflow-wrap: anywhere;
 }
 
 .close-modal {
     position: absolute;
-    top: 12px;
-    right: 18px;
-    font-size: 26px;
+    top: 15px;
+    right: 20px;
+    font-size: 27px;
     cursor: pointer;
-    color: #666;
+    color: #64748b;
 }
 
 .close-modal:hover {
-    color: #dc2626;
-}
-/* Centre Action Buttons */
-td:last-child {
-    text-align: center;
-    vertical-align: middle;
+    color: #ef4444;
 }
 
-td:last-child button {
-    margin: 4px;
-    display: inline-block;
-    vertical-align: middle;
-}
-#studentForm {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    max-width: 750px;
-    margin: 25px auto;
-    padding: 25px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    background: #111827;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 24px;
+    margin: 40px auto 20px;
+    width: 94%;
+    max-width: 1450px;
     border-radius: 14px;
 }
 
-#studentForm input {
-    width: 100%;
-    padding: 14px 16px;
-    border: 1px solid #cbd5e1;
-    border-radius: 9px;
-    font-size: 15px;
-    outline: none;
-    transition: 0.2s;
+footer p {
+    font-size: 13px;
+    margin: 5px;
 }
 
-#studentForm input:focus {
-    border-color: #172554;
-    box-shadow: 0 0 0 3px rgba(23, 37, 84, 0.12);
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 850px) {
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 18px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 18px;
+    }
+
+    .nav-btn {
+        display: inline-block;
+        width: auto;
+        margin: 4px;
+        padding: 12px 15px;
+    }
+
+    header {
+        padding: 23px;
+    }
+
+    main {
+        width: 94%;
+    }
+
 }
 
-#studentForm button {
-    padding: 13px;
-    border: none;
-    border-radius: 9px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-#submitBtn {
-    background: #172554;
-    color: white;
-}
-
-#submitBtn:hover {
-    background: #0f172a;
-}
-
-#cancelBtn {
-    background:  #172554;
-    color: white;
-}
-
-#cancelBtn:hover {
-    background: #0f172a;
-}
 
 @media (max-width: 600px) {
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    main h1 {
+        font-size: 23px;
+    }
+
     #studentForm {
         grid-template-columns: 1fr;
+        padding: 18px;
     }
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .record-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #search,
+    #sortStudents {
+        max-width: 100%;
+    }
+
+    .record-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .record-actions button {
+        width: 100%;
+    }
+
+    #rollRangeFields,
+    #yearRangeFields {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section,
+    .table-section,
+    .filter-section {
+        padding: 18px;
+    }
+
+    .filter-buttons {
+        align-items: stretch;
+    }
+
+    .filter-buttons button {
+        width: 100%;
+    }
+
+    #filterPage #exportBtn {
+        margin-left: 0;
+    }
+
+    footer {
+        padding: 18px;
+    }
+
 }
-#exportBtn:hover {
-    background-color: #0f172a;
-    color: white;
-}
-button[onclick^="viewStudent"] {
-    background-color: #2563eb;
-    color: white;
+/* ==========================================
+   COLLAPSIBLE SIDEBAR
+========================================== */
+
+.sidebar {
+    position: relative;
+    transition: width 0.3s ease, min-width 0.3s ease;
+    overflow: hidden;
 }
 
-button[onclick^="viewStudent"]:hover {
-    background-color: #1d4ed8;
-}
-/* Mobile-friendly Student Table */
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+.app-layout.sidebar-closed .sidebar {
+    width: 0;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
 }
 
-.table-container table {
-    min-width: 750px;
-    width: 100%;
-    border-collapse: collapse;
-}
-.record-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+
+/* MENU BUTTON */
+
+.header-top {
+    display: flex;
     align-items: center;
+    gap: 20px;
+}
+
+.menu-toggle {
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 22px;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+.menu-toggle:hover {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+
+/* MAIN HEADING */
+
+.main-header {
+    background: linear-gradient(120deg, #ffffff, #eff6ff);
+    padding: 30px 38px;
+    border-bottom: 1px solid #dbeafe;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.header-title h1 {
+    font-size: 30px;
+    font-weight: 800;
+    color: #172554;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+}
+
+.header-title p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .app-layout.sidebar-closed .sidebar {
+        display: none;
+    }
+
+    .main-header {
+        padding: 20px;
+    }
+
+    .header-title h1 {
+        font-size: 23px;
+    }
+
+}
+/* ==========================================
+   MODERN DASHBOARD DESIGN
+========================================== */
+
+#dashboardPage {
+    padding: 30px;
+}
+
+/* DASHBOARD CARDS */
+
+#dashboardPage .dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+#dashboardPage .card {
+    background: linear-gradient(135deg, #ffffff, #eff6ff);
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#dashboardPage .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.10);
+}
+
+#dashboardPage .card h3 {
+    color: #64748b;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+#dashboardPage .card p {
+    color: #172554;
+    font-size: 38px;
+    font-weight: 800;
+}
+
+/* CARD DECORATION */
+
+#dashboardPage .card::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background: rgba(37, 99, 235, 0.07);
+    border-radius: 50%;
+    right: -20px;
+    top: -20px;
+}
+
+/* RECENT STUDENTS SECTION */
+
+#dashboardPage .recent-section {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+    margin-top: 25px;
+}
+
+#dashboardPage .recent-section h2 {
+    color: #172554;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+#dashboardPage #recentStudents {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#dashboardPage #recentStudents li {
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    color: #334155;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+#dashboardPage #recentStudents li:hover {
+    background: #eff6ff;
+}
+
+/* RESPONSIVE DASHBOARD */
+
+@media (max-width: 700px) {
+
+    #dashboardPage {
+        padding: 18px;
+    }
+
+    #dashboardPage .dashboard {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    #dashboardPage .card {
+        padding: 24px;
+    }
+
+    #dashboardPage .card p {
+        font-size: 32px;
+    }
+
+    #dashboardPage .recent-section {
+        padding: 20px;
+    }
+
+}
+/* DARK BLUE ACCENT ON DASHBOARD CARDS */
+
+#dashboardPage .card {
+    border-left: 6px solid #1e3a8a;
+    box-shadow: -4px 4px 15px rgba(30, 58, 138, 0.12),
+                0 5px 20px rgba(15, 23, 42, 0.05);
+}
+
+#dashboardPage .card:hover {
+    border-left-color: #2563eb;
+    box-shadow: -5px 5px 18px rgba(30, 58, 138, 0.20),
+                0 12px 25px rgba(15, 23, 42, 0.10);
+}
+/* ==========================================
+   PREMIUM MAIN HEADER
+========================================== */
+
+.main-header {
+    background: linear-gradient(120deg, #0f172a, #1e3a8a, #2563eb);
+    padding: 30px 38px;
+    border-bottom: 3px solid #60a5fa;
+    box-shadow: 0 6px 22px rgba(30, 58, 138, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative background glow */
+
+.main-header::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    right: 8%;
+    top: -130px;
+}
+
+/* Header layout */
+
+.header-top {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Main heading */
+
+.header-title h1 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+}
+
+/* Subtitle */
+
+.header-title p {
+    color: #bfdbfe;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+}
+
+/* Sidebar toggle button */
+
+.menu-toggle {
+    background: rgba(255, 255, 255, 0.14);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 22px;
+    border-radius: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-toggle:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.05);
+}
+
+/* Mobile */
+
+@media (max-width: 850px) {
+
+    .main-header {
+        padding: 22px 18px;
+    }
+
+    .header-title h1 {
+        font-size: 23px;
+    }
+
+    .header-title p {
+        font-size: 13px;
+    }
+
+}
+/* ==========================================
+   PREMIUM COPYRIGHT FOOTER
+========================================== */
+
+footer {
+    background: linear-gradient(120deg, #0f172a, #1e3a8a, #2563eb);
+    color: #bfdbfe;
+    text-align: center;
+    padding: 20px;
+    border-top: 3px solid #60a5fa;
+    box-shadow: 0 -5px 18px rgba(30, 58, 138, 0.15);
+    font-size: 13px;
+    letter-spacing: 0.4px;
+}
+
+footer p {
+    margin: 0;
+    font-weight: 500;
+}
+
+footer strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+/* =====================================
+   PREMIUM SIDEBAR NAVIGATION EFFECTS
+===================================== */
+
+.nav-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
     width: 100%;
-    margin: 15px 0 20px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+
+    border: none;
+    border-radius: 10px;
+
+    color: #cbd5e1;
+    background: transparent;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
 }
 
-#exportBtn {
-    justify-self: start;
+/* HOVER EFFECT */
+
+.nav-btn:hover {
+    background: rgba(59, 130, 246, 0.15);
+    color: #ffffff;
+    transform: translateX(4px);
 }
 
-#importBtn {
-    justify-self: center;
+/* ACTIVE BUTTON */
+
+.nav-btn.active {
+    background: linear-gradient(
+        100deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    color: #ffffff;
+
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
 }
 
-#clearAllBtn {
-    justify-self: end;
+/* ACTIVE LEFT INDICATOR */
+
+.nav-btn.active::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 20%;
+    height: 60%;
+    width: 4px;
+
+    background: #93c5fd;
+
+    border-radius: 0 5px 5px 0;
+}
+
+/* NAVIGATION ICONS */
+
+.nav-btn i {
+    font-size: 17px;
+    width: 22px;
+    text-align: center;
+
+    transition: transform 0.3s ease;
+}
+
+/* ICON HOVER */
+
+.nav-btn:hover i {
+    transform: scale(1.15);
+}
+
+/* ACTIVE ICON */
+
+.nav-btn.active i {
+    color: #ffffff;
+}
+
+/* SMOOTH TEXT */
+
+.nav-btn span {
+    transition: color 0.3s ease;
 }
