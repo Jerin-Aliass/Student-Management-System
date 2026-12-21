@@ -21,7 +21,6 @@
     <!-- SIDEBAR -->
     <aside class="sidebar">
 
-        <!-- LOGO -->
         <div class="logo-container">
 
             <div class="logo-icon">
@@ -35,17 +34,17 @@
         <!-- NAVIGATION -->
         <nav class="sidebar-nav">
 
-            <button class="nav-btn active" data-page="dashboardPage">
+            <button class="nav-btn active" data-page="dashboardPage" data-tooltip="Dashboard">
                 <i class="fa-solid fa-table-columns"></i>
                 <span>Dashboard</span>
             </button>
 
-            <button class="nav-btn" data-page="studentsPage">
+            <button class="nav-btn" data-page="studentsPage" data-tooltip="Manage Students">
                 <i class="fa-solid fa-user-group"></i>
                 <span>Manage Students</span>
             </button>
 
-            <button class="nav-btn" data-page="filterPage">
+            <button class="nav-btn" data-page="filterPage"data-tooltip="Student Filtering">
                 <i class="fa-solid fa-gear"></i>
                 <span>Student Filtering</span>
             </button>
@@ -149,6 +148,64 @@
                     </div>
 
                 </div>
+
+
+                <!-- DASHBOARD ANALYTICS -->
+                <section class="analytics-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Student Analytics</h2>
+                            <p>Insights into student registrations and demographics.</p>
+                        </div>
+
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="charts-grid">
+
+                        <div class="chart-card">
+
+                            <h3>Students by Course</h3>
+                            <p>Student distribution across courses</p>
+
+                            <div class="chart-container">
+                                <canvas id="courseChart"></canvas>
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-card">
+
+                            <h3>Admissions by Year</h3>
+                            <p>Year-wise student admissions</p>
+
+                            <div class="chart-container">
+                                <canvas id="admissionChart"></canvas>
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-card gender-chart-card">
+
+                            <h3>Gender Distribution</h3>
+                            <p>Student demographic overview</p>
+
+                            <div class="chart-container">
+                                <canvas id="genderChart"></canvas>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
 
 
                 <!-- RECENT STUDENTS -->
@@ -371,6 +428,43 @@
 
                     </div>
 
+
+                    <!-- STUDENT RECORDS PAGINATION -->
+                    <div class="pagination-container">
+
+                        <div class="pagination-info">
+
+                            <span id="pageInfo">
+                                Showing 0 students
+                            </span>
+
+                        </div>
+
+
+                        <div class="pagination-controls">
+
+                            <button type="button" id="prevPage" disabled>
+
+                                <i class="fa-solid fa-chevron-left"></i>
+                                Previous
+
+                            </button>
+
+
+                            <div id="pageNumbers" class="page-numbers"></div>
+
+
+                            <button type="button" id="nextPage" disabled>
+
+                                Next
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
                 </section>
 
             </section>
@@ -509,7 +603,6 @@
                         </select>
 
 
-                        <!-- INDIVIDUAL YEAR -->
                         <div id="yearSingleField" style="display: none;">
 
                             <input type="number"
@@ -521,7 +614,6 @@
                         </div>
 
 
-                        <!-- YEAR RANGE -->
                         <div id="yearRangeFields" style="display: none;">
 
                             <input type="number"
@@ -599,6 +691,43 @@
                             <tbody id="filteredStudentList"></tbody>
 
                         </table>
+
+                    </div>
+
+
+                    <!-- FILTER RESULTS PAGINATION -->
+                    <div class="pagination-container">
+
+                        <div class="pagination-info">
+
+                            <span id="filterPageInfo">
+                                Showing 0 students
+                            </span>
+
+                        </div>
+
+
+                        <div class="pagination-controls">
+
+                            <button type="button" id="filterPrevPage" disabled>
+
+                                <i class="fa-solid fa-chevron-left"></i>
+                                Previous
+
+                            </button>
+
+
+                            <div id="filterPageNumbers" class="page-numbers"></div>
+
+
+                            <button type="button" id="filterNextPage" disabled>
+
+                                Next
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </button>
+
+                        </div>
 
                     </div>
 
@@ -681,7 +810,10 @@
 </div>
 
 
-<!-- JAVASCRIPT -->
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- MAIN JAVASCRIPT -->
 <script src="script.js"></script>
 
 </body>

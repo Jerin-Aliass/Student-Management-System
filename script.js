@@ -3,7 +3,9 @@
 // ==========================================
 
 
+// ==========================================
 // GET HTML ELEMENTS
+// ==========================================
 
 const studentForm = document.getElementById("studentForm");
 const studentList = document.getElementById("studentList");
@@ -16,6 +18,10 @@ const courseInput = document.getElementById("course");
 const genderInput = document.getElementById("gender");
 const admissionYearInput = document.getElementById("admissionYear");
 const emailInput = document.getElementById("email");
+
+// Prevent future admission years
+const currentYear = new Date().getFullYear();
+admissionYearInput.max = currentYear;
 
 const totalStudents = document.getElementById("totalStudents");
 const totalCourses = document.getElementById("totalCourses");
@@ -33,7 +39,22 @@ const studentModal = document.getElementById("studentModal");
 const closeModal = document.getElementById("closeModal");
 
 
+// ==========================================
+// MAIN PAGINATION
+// ==========================================
+
+const pageInfo = document.getElementById("pageInfo");
+const prevPageBtn = document.getElementById("prevPage");
+const nextPageBtn = document.getElementById("nextPage");
+const pageNumbers = document.getElementById("pageNumbers");
+
+const studentsPerPage = 10;
+let currentPage = 1;
+
+
+// ==========================================
 // FILTER ELEMENTS
+// ==========================================
 
 const filterName = document.getElementById("filterName");
 
@@ -61,12 +82,34 @@ const resetFilters = document.getElementById("resetFilters");
 const filteredStudentList = document.getElementById("filteredStudentList");
 
 
+// FILTER PAGINATION
+
+const filterPageInfo = document.getElementById("filterPageInfo");
+const filterPrevPageBtn = document.getElementById("filterPrevPage");
+const filterNextPageBtn = document.getElementById("filterNextPage");
+const filterPageNumbers = document.getElementById("filterPageNumbers");
+
+const filteredStudentsPerPage = 20;
+let currentFilterPage = 1;
+
+
+// ==========================================
 // LOAD STUDENTS
+// ==========================================
 
 let students = JSON.parse(localStorage.getItem("students")) || [];
 
 let editRoll = null;
 let filteredStudentsForExport = [];
+
+
+// ==========================================
+// DASHBOARD CHART VARIABLES
+// ==========================================
+
+let courseChart = null;
+let admissionChart = null;
+let genderChart = null;
 
 
 // ==========================================
@@ -140,6 +183,26 @@ studentForm.addEventListener("submit", function(event) {
 
     }
 
+    // VALIDATE ADMISSION YEAR
+
+    const year = Number(admissionYear);
+
+    if (
+        !/^\d{4}$/.test(admissionYear) ||
+        year < 2000 ||
+        year > currentYear
+    ) {
+
+        alert(
+            "Please enter a valid admission year between 2000 and " +
+            currentYear + "."
+        );
+
+        admissionYearInput.focus();
+
+        return;
+
+    }
 
     // CHECK DUPLICATE ROLL NUMBER
 
@@ -159,7 +222,6 @@ studentForm.addEventListener("submit", function(event) {
 
     }
 
-
     const student = {
         name: name,
         roll: roll,
@@ -168,7 +230,6 @@ studentForm.addEventListener("submit", function(event) {
         admissionYear: admissionYear,
         email: email
     };
-
 
     if (editRoll === null) {
 
@@ -188,13 +249,15 @@ studentForm.addEventListener("submit", function(event) {
 
     }
 
-
     saveStudents();
 
     studentForm.reset();
 
     submitBtn.textContent = "Add Student";
     cancelBtn.style.display = "none";
+
+    currentPage = 1;
+    currentFilterPage = 1;
 
     displayStudents();
     updateDashboard();
@@ -286,9 +349,101 @@ function deleteStudent(roll) {
 // SEARCH AND SORT
 // ==========================================
 
-searchInput.addEventListener("input", displayStudents);
+searchInput.addEventListener("input", function() {
 
-sortStudents.addEventListener("change", displayStudents);
+    currentPage = 1;
+    displayStudents();
+
+});
+
+sortStudents.addEventListener("change", function() {
+
+    currentPage = 1;
+    displayStudents();
+
+});
+
+
+// ==========================================
+// MAIN PAGINATION FUNCTIONS
+// ==========================================
+
+function updatePagination(totalStudentsCount) {
+
+    const totalPages = Math.ceil(
+        totalStudentsCount / studentsPerPage
+    );
+
+    if (totalStudentsCount === 0) {
+
+        pageInfo.textContent = "Showing 0 students";
+
+    } else {
+
+        const start = (currentPage - 1) * studentsPerPage + 1;
+
+        const end = Math.min(
+            currentPage * studentsPerPage,
+            totalStudentsCount
+        );
+
+        pageInfo.textContent =
+            "Showing " + start + "–" + end +
+            " of " + totalStudentsCount + " students";
+
+    }
+
+    prevPageBtn.disabled = currentPage <= 1;
+
+    nextPageBtn.disabled =
+        currentPage >= totalPages || totalPages === 0;
+
+    pageNumbers.innerHTML = "";
+
+    for (let i = 1; i <= totalPages; i++) {
+
+        const pageButton = document.createElement("button");
+
+        pageButton.type = "button";
+        pageButton.textContent = i;
+        pageButton.className = "page-number";
+
+        if (i === currentPage) {
+            pageButton.classList.add("active");
+        }
+
+        pageButton.addEventListener("click", function() {
+
+            currentPage = i;
+            displayStudents();
+
+        });
+
+        pageNumbers.appendChild(pageButton);
+
+    }
+
+}
+
+
+prevPageBtn.addEventListener("click", function() {
+
+    if (currentPage > 1) {
+
+        currentPage--;
+        displayStudents();
+
+    }
+
+});
+
+
+nextPageBtn.addEventListener("click", function() {
+
+    currentPage++;
+    displayStudents();
+
+});
 
 
 // ==========================================
@@ -345,7 +500,7 @@ function sortStudentRecords(records) {
 
 
 // ==========================================
-// DISPLAY STUDENTS
+// DISPLAY STUDENTS WITH PAGINATION
 // ==========================================
 
 function displayStudents() {
@@ -367,6 +522,13 @@ function displayStudents() {
 
     sortStudentRecords(filteredStudents);
 
+    const totalPages = Math.ceil(
+        filteredStudents.length / studentsPerPage
+    );
+
+    if (currentPage > totalPages) {
+        currentPage = Math.max(1, totalPages);
+    }
 
     if (filteredStudents.length === 0) {
 
@@ -378,12 +540,19 @@ function displayStudents() {
             </tr>
         `;
 
+        updatePagination(0);
         return;
 
     }
 
+    const startIndex = (currentPage - 1) * studentsPerPage;
 
-    filteredStudents.forEach(function(student) {
+    const currentStudents = filteredStudents.slice(
+        startIndex,
+        startIndex + studentsPerPage
+    );
+
+    currentStudents.forEach(function(student) {
 
         const row = document.createElement("tr");
 
@@ -400,15 +569,12 @@ function displayStudents() {
 
             const cell = document.createElement("td");
             cell.textContent = value;
+
             row.appendChild(cell);
 
         });
 
-
         const actionCell = document.createElement("td");
-
-
-        // VIEW BUTTON
 
         const viewBtn = document.createElement("button");
 
@@ -421,8 +587,6 @@ function displayStudents() {
         });
 
 
-        // EDIT BUTTON
-
         const editBtn = document.createElement("button");
 
         editBtn.textContent = "Edit";
@@ -433,8 +597,6 @@ function displayStudents() {
             editStudent(student.roll);
         });
 
-
-        // DELETE BUTTON
 
         const deleteBtn = document.createElement("button");
 
@@ -457,6 +619,274 @@ function displayStudents() {
 
     });
 
+    updatePagination(filteredStudents.length);
+
+}
+
+
+// ==========================================
+// DASHBOARD CHARTS
+// ==========================================
+
+function updateDashboardCharts() {
+
+    if (typeof Chart === "undefined") {
+        console.error("Chart.js is not loaded!");
+        return;
+    }
+
+
+    // STUDENTS BY COURSE - BAR CHART
+
+    const courseCounts = {};
+
+    students.forEach(function(student) {
+
+        const course = String(student.course || "").trim();
+
+        if (!course) return;
+
+        const key = course.toLowerCase();
+
+        if (!courseCounts[key]) {
+
+            courseCounts[key] = {
+                name: course,
+                count: 0
+            };
+
+        }
+
+        courseCounts[key].count++;
+
+    });
+
+    const courseLabels = Object.values(courseCounts).map(
+        item => item.name
+    );
+
+    const courseData = Object.values(courseCounts).map(
+        item => item.count
+    );
+
+
+    if (!courseChart) {
+
+        courseChart = new Chart(
+            document.getElementById("courseChart"),
+            {
+                type: "bar",
+
+                data: {
+                    labels: courseLabels,
+
+                    datasets: [{
+                        label: "Number of Students",
+                        data: courseData,
+                        backgroundColor: "#3b82f6",
+                        borderRadius: 8,
+                        maxBarThickness: 55
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    }
+                }
+            }
+        );
+
+    } else {
+
+        courseChart.data.labels = courseLabels;
+        courseChart.data.datasets[0].data = courseData;
+
+        courseChart.update();
+
+    }
+
+
+    // ADMISSIONS BY YEAR - LINE CHART
+
+    const yearCounts = {};
+
+    students.forEach(function(student) {
+
+        const year = String(student.admissionYear || "").trim();
+
+        if (!/^\d{4}$/.test(year)) return;
+
+        yearCounts[year] = (yearCounts[year] || 0) + 1;
+
+    });
+
+    const admissionLabels = Object.keys(yearCounts).sort(
+        (a, b) => Number(a) - Number(b)
+    );
+
+    const admissionData = admissionLabels.map(
+        year => yearCounts[year]
+    );
+
+
+    if (!admissionChart) {
+
+        admissionChart = new Chart(
+            document.getElementById("admissionChart"),
+            {
+                type: "line",
+
+                data: {
+                    labels: admissionLabels,
+
+                    datasets: [{
+                        label: "Admissions",
+                        data: admissionData,
+                        borderColor: "#2563eb",
+                        backgroundColor: "rgba(37, 99, 235, 0.12)",
+                        borderWidth: 3,
+                        tension: 0.35,
+                        fill: true,
+                        pointRadius: 5,
+                        pointBackgroundColor: "#2563eb"
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    }
+                }
+            }
+        );
+
+    } else {
+
+        admissionChart.data.labels = admissionLabels;
+        admissionChart.data.datasets[0].data = admissionData;
+
+        admissionChart.update();
+
+    }
+
+
+    // GENDER DISTRIBUTION - DOUGHNUT CHART
+
+    const genderCounts = {
+        Male: 0,
+        Female: 0,
+        Other: 0,
+        Unknown: 0
+    };
+
+    students.forEach(function(student) {
+
+        const gender = String(student.gender || "")
+            .trim()
+            .toLowerCase();
+
+        if (gender === "male") {
+
+            genderCounts.Male++;
+
+        } else if (gender === "female") {
+
+            genderCounts.Female++;
+
+        } else if (gender === "other") {
+
+            genderCounts.Other++;
+
+        } else {
+
+            genderCounts.Unknown++;
+
+        }
+
+    });
+
+    const genderLabels = ["Male", "Female", "Other", "Unknown"];
+
+    const genderData = [
+        genderCounts.Male,
+        genderCounts.Female,
+        genderCounts.Other,
+        genderCounts.Unknown
+    ];
+
+
+    if (!genderChart) {
+
+        genderChart = new Chart(
+            document.getElementById("genderChart"),
+            {
+                type: "doughnut",
+
+                data: {
+                    labels: genderLabels,
+
+                    datasets: [{
+                        data: genderData,
+
+                        backgroundColor: [
+                            "#3b82f6",
+                            "#ec4899",
+                            "#8b5cf6",
+                            "#94a3b8"
+                        ],
+
+                        borderWidth: 3,
+                        borderColor: "#ffffff"
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: "65%",
+
+                    plugins: {
+                        legend: {
+                            position: "bottom"
+                        }
+                    }
+                }
+            }
+        );
+
+    } else {
+
+        genderChart.data.datasets[0].data = genderData;
+
+        genderChart.update();
+
+    }
+
 }
 
 
@@ -477,6 +907,8 @@ function updateDashboard() {
     totalCourses.textContent = courses.size;
 
     displayRecentStudents();
+
+    updateDashboardCharts();
 
 }
 
@@ -533,13 +965,14 @@ function viewStudent(roll) {
 }
 
 
-// CLOSE PROFILE
+// CLOSE PROFILE MODAL
 
 closeModal.addEventListener("click", function() {
 
     studentModal.style.display = "none";
 
 });
+
 
 studentModal.addEventListener("click", function(event) {
 
@@ -678,7 +1111,6 @@ importFile.addEventListener("change", function() {
 
         let importedCount = 0;
 
-
         rows.slice(1).forEach(function(row) {
 
             if (!row.trim()) return;
@@ -687,7 +1119,6 @@ importFile.addEventListener("change", function() {
 
             if (values.length < 4) return;
 
-
             const name = values[0].trim();
             const roll = values[1].trim();
             const course = values[2].trim();
@@ -695,7 +1126,6 @@ importFile.addEventListener("change", function() {
             let gender = "";
             let admissionYear = "";
             let email = "";
-
 
             if (values.length >= 6) {
 
@@ -714,9 +1144,7 @@ importFile.addEventListener("change", function() {
 
             }
 
-
             if (!name || !roll || !course || !email) return;
-
 
             const duplicate = students.some(function(student) {
 
@@ -724,7 +1152,6 @@ importFile.addEventListener("change", function() {
                        roll.toLowerCase();
 
             });
-
 
             if (!duplicate) {
 
@@ -743,8 +1170,10 @@ importFile.addEventListener("change", function() {
 
         });
 
-
         saveStudents();
+
+        currentPage = 1;
+        currentFilterPage = 1;
 
         displayStudents();
         updateDashboard();
@@ -775,11 +1204,9 @@ clearAllBtn.addEventListener("click", function() {
 
     }
 
-
     const confirmClear = confirm(
         "Are you sure you want to delete ALL student records? This cannot be undone."
     );
-
 
     if (confirmClear) {
 
@@ -793,6 +1220,9 @@ clearAllBtn.addEventListener("click", function() {
 
         submitBtn.textContent = "Add Student";
         cancelBtn.style.display = "none";
+
+        currentPage = 1;
+        currentFilterPage = 1;
 
         displayStudents();
         updateDashboard();
@@ -856,6 +1286,7 @@ function updateRollRangeVisibility() {
 
 }
 
+
 filterRollMode.addEventListener("change", function() {
 
     updateRollRangeVisibility();
@@ -869,13 +1300,8 @@ filterRollMode.addEventListener("change", function() {
 
 function updateYearVisibility() {
 
-    // Hide both sections first
-
     yearSingleField.style.display = "none";
     yearRangeFields.style.display = "none";
-
-
-    // INDIVIDUAL YEAR
 
     if (filterYearMode.value === "single") {
 
@@ -884,23 +1310,13 @@ function updateYearVisibility() {
         filterYearFrom.value = "";
         filterYearTo.value = "";
 
-    }
-
-
-    // YEAR RANGE
-
-    else if (filterYearMode.value === "range") {
+    } else if (filterYearMode.value === "range") {
 
         yearRangeFields.style.display = "grid";
 
         filterYearSingle.value = "";
 
-    }
-
-
-    // ALL ADMISSION YEARS
-
-    else {
+    } else {
 
         filterYearSingle.value = "";
         filterYearFrom.value = "";
@@ -910,8 +1326,6 @@ function updateYearVisibility() {
 
 }
 
-
-// LISTEN FOR ADMISSION YEAR OPTION CHANGES
 
 filterYearMode.addEventListener("change", function() {
 
@@ -926,10 +1340,16 @@ filterYearMode.addEventListener("change", function() {
 
 applyFilters.addEventListener("click", function() {
 
+    currentFilterPage = 1;
+
     displayFilteredStudents();
 
 });
 
+
+// ==========================================
+// DISPLAY FILTERED STUDENTS
+// ==========================================
 
 function displayFilteredStudents() {
 
@@ -1019,27 +1439,19 @@ function displayFilteredStudents() {
 
     let results = students.filter(function(student) {
 
-        // NAME FILTER
-
         const matchesName =
             String(student.name).toLowerCase().includes(nameValue);
 
-
-        // COURSE FILTER
 
         const matchesCourse =
             courseValue === "" ||
             String(student.course).toLowerCase() === courseValue;
 
 
-        // GENDER FILTER
-
         const matchesGender =
             genderValue === "" ||
             student.gender === genderValue;
 
-
-        // ROLL FILTER
 
         let matchesRoll = true;
 
@@ -1055,8 +1467,6 @@ function displayFilteredStudents() {
         }
 
 
-        // ADMISSION YEAR FILTER
-
         let matchesYear = true;
 
         if (yearMode === "single") {
@@ -1065,9 +1475,7 @@ function displayFilteredStudents() {
                 Number(student.admissionYear) ===
                 Number(filterYearSingle.value);
 
-        }
-
-        else if (yearMode === "range") {
+        } else if (yearMode === "range") {
 
             const year = Number(student.admissionYear);
 
@@ -1089,14 +1497,30 @@ function displayFilteredStudents() {
     });
 
 
-    // SAVE FILTERED RESULTS FOR EXPORT
+    // KEEP ALL FILTERED RESULTS FOR CSV EXPORT
 
-filteredStudentsForExport = [...results];
+    filteredStudentsForExport = [...results];
 
 
-// DISPLAY RESULTS
+    // CALCULATE FILTER PAGES
 
-if (results.length === 0) {
+    const totalPages = Math.ceil(
+        results.length / filteredStudentsPerPage
+    );
+
+
+    // KEEP CURRENT FILTER PAGE VALID
+
+    if (currentFilterPage > totalPages) {
+
+        currentFilterPage = Math.max(1, totalPages);
+
+    }
+
+
+    // NO RESULTS
+
+    if (results.length === 0) {
 
         filteredStudentList.innerHTML = `
             <tr>
@@ -1106,12 +1530,27 @@ if (results.length === 0) {
             </tr>
         `;
 
+        updateFilterPagination(0);
+
         return;
 
     }
 
 
-    results.forEach(function(student) {
+    // GET CURRENT PAGE STUDENTS
+
+    const startIndex =
+        (currentFilterPage - 1) * filteredStudentsPerPage;
+
+    const currentStudents = results.slice(
+        startIndex,
+        startIndex + filteredStudentsPerPage
+    );
+
+
+    // DISPLAY CURRENT PAGE
+
+    currentStudents.forEach(function(student) {
 
         const row = document.createElement("tr");
 
@@ -1138,7 +1577,113 @@ if (results.length === 0) {
 
     });
 
+
+    // UPDATE FILTER PAGINATION
+
+    updateFilterPagination(results.length);
+
 }
+
+
+// ==========================================
+// FILTER PAGINATION
+// ==========================================
+
+function updateFilterPagination(totalCount) {
+
+    const totalPages = Math.ceil(
+        totalCount / filteredStudentsPerPage
+    );
+
+
+    // UPDATE PAGE INFORMATION
+
+    if (totalCount === 0) {
+
+        filterPageInfo.textContent = "Showing 0 students";
+
+    } else {
+
+        const start =
+            (currentFilterPage - 1) * filteredStudentsPerPage + 1;
+
+        const end = Math.min(
+            currentFilterPage * filteredStudentsPerPage,
+            totalCount
+        );
+
+        filterPageInfo.textContent =
+            "Showing " + start + "–" + end +
+            " of " + totalCount + " students";
+
+    }
+
+
+    // PREVIOUS AND NEXT BUTTONS
+
+    filterPrevPageBtn.disabled = currentFilterPage <= 1;
+
+    filterNextPageBtn.disabled =
+        currentFilterPage >= totalPages || totalPages === 0;
+
+
+    // GENERATE PAGE NUMBERS
+
+    filterPageNumbers.innerHTML = "";
+
+    for (let i = 1; i <= totalPages; i++) {
+
+        const pageButton = document.createElement("button");
+
+        pageButton.type = "button";
+        pageButton.textContent = i;
+        pageButton.className = "page-number";
+
+        if (i === currentFilterPage) {
+
+            pageButton.classList.add("active");
+
+        }
+
+        pageButton.addEventListener("click", function() {
+
+            currentFilterPage = i;
+
+            displayFilteredStudents();
+
+        });
+
+        filterPageNumbers.appendChild(pageButton);
+
+    }
+
+}
+
+
+// FILTER PREVIOUS PAGE
+
+filterPrevPageBtn.addEventListener("click", function() {
+
+    if (currentFilterPage > 1) {
+
+        currentFilterPage--;
+
+        displayFilteredStudents();
+
+    }
+
+});
+
+
+// FILTER NEXT PAGE
+
+filterNextPageBtn.addEventListener("click", function() {
+
+    currentFilterPage++;
+
+    displayFilteredStudents();
+
+});
 
 
 // ==========================================
@@ -1172,6 +1717,11 @@ resetFilters.addEventListener("click", function() {
     updateYearVisibility();
 
 
+    // RESET FILTER PAGINATION
+
+    currentFilterPage = 1;
+
+
     // DISPLAY ALL STUDENTS
 
     displayFilteredStudents();
@@ -1194,6 +1744,8 @@ updateDashboard();
 updateCourseOptions();
 
 displayFilteredStudents();
+
+
 // ==========================================
 // SIDEBAR OPEN AND CLOSE
 // ==========================================
