@@ -8,16 +8,19 @@
 // ==========================================
 
 const studentForm = document.getElementById("studentForm");
+const rollInput = document.getElementById("roll");
 const studentList = document.getElementById("studentList");
 const submitBtn = document.getElementById("submitBtn");
 const cancelBtn = document.getElementById("cancelBtn");
 
 const nameInput = document.getElementById("name");
-const rollInput = document.getElementById("roll");
 const courseInput = document.getElementById("course");
 const genderInput = document.getElementById("gender");
 const admissionYearInput = document.getElementById("admissionYear");
 const emailInput = document.getElementById("email");
+
+// Disable browser validation popups
+studentForm.noValidate = true;
 
 // Prevent future admission years
 const currentYear = new Date().getFullYear();
@@ -101,6 +104,20 @@ let students = JSON.parse(localStorage.getItem("students")) || [];
 
 let editRoll = null;
 let filteredStudentsForExport = [];
+// AUTOMATIC ROLL NUMBER GENERATION
+
+function generateRollNumber() {
+    const numericRollNumbers = students
+        .map(student => Number(student.roll))
+        .filter(roll => Number.isSafeInteger(roll) && roll > 0);
+
+    const nextRoll = Math.max(0, ...numericRollNumbers) + 1;
+
+    return String(nextRoll);
+}
+
+// Assign initial roll number
+rollInput.value = generateRollNumber();
 
 
 // ==========================================
@@ -110,6 +127,187 @@ let filteredStudentsForExport = [];
 let courseChart = null;
 let admissionChart = null;
 let genderChart = null;
+
+
+// ==========================================
+// INLINE FORM VALIDATION
+// ==========================================
+
+const formInputs = [
+    nameInput,
+    rollInput,
+    courseInput,
+    genderInput,
+    admissionYearInput,
+    emailInput
+];
+
+
+function showFieldError(input, message) {
+
+    const errorElement = document.getElementById(input.id + "Error");
+
+    errorElement.textContent = message;
+
+    input.classList.remove("valid", "invalid");
+
+    if (message) {
+
+        input.classList.add("invalid");
+
+    } else {
+
+        input.classList.add("valid");
+
+    }
+
+}
+
+
+// CLEAR ALL VALIDATION STYLES
+
+function clearFormValidation() {
+
+    formInputs.forEach(function(input) {
+
+        input.classList.remove("valid", "invalid");
+
+        const errorElement = document.getElementById(input.id + "Error");
+
+        errorElement.textContent = "";
+
+    });
+
+}
+
+
+// VALIDATE INDIVIDUAL FIELD
+
+function validateStudentField(input) {
+
+    const value = input.value.trim();
+
+    let error = "";
+
+    if (input === nameInput) {
+
+        if (!value) {
+            error = "Student name is required.";
+        } else if (value.length < 3) {
+            error = "Name must contain at least 3 characters.";
+        }
+
+    }
+
+    else if (input === rollInput) {
+
+        if (!value) {
+
+            error = "Roll number is required.";
+
+        } else if (value.length < 2) {
+
+            error = "Roll number must contain at least 2 characters.";
+
+        } else {
+
+            const duplicate = students.find(function(student) {
+
+                return (
+                    String(student.roll).toLowerCase() === value.toLowerCase() &&
+                    String(student.roll) !== String(editRoll)
+                );
+
+            });
+
+            if (duplicate) {
+                error = "A student with this roll number already exists.";
+            }
+
+        }
+
+    }
+
+    else if (input === courseInput) {
+
+        if (!value) {
+            error = "Course is required.";
+        } else if (value.length < 2) {
+            error = "Course must contain at least 2 characters.";
+        }
+
+    }
+
+    else if (input === genderInput) {
+
+        if (!value) {
+            error = "Please select a gender.";
+        }
+
+    }
+
+    else if (input === admissionYearInput) {
+
+        const year = Number(value);
+
+        if (!value) {
+
+            error = "Admission year is required.";
+
+        } else if (
+            !/^\d{4}$/.test(value) ||
+            year < 2000 ||
+            year > currentYear
+        ) {
+
+            error = "Enter a valid year between 2000 and " + currentYear + ".";
+
+        }
+
+    }
+
+    else if (input === emailInput) {
+
+        if (!value) {
+
+            error = "Email address is required.";
+
+        } else if (!input.validity.valid) {
+
+            error = "Please enter a valid email address.";
+
+        }
+
+    }
+
+    showFieldError(input, error);
+
+    return error === "";
+
+}
+
+
+// UPDATE VALIDATION WHILE TYPING
+
+formInputs.forEach(function(input) {
+
+    input.addEventListener("input", function() {
+
+        if (input.classList.contains("invalid")) {
+            validateStudentField(input);
+        }
+
+    });
+
+    input.addEventListener("change", function() {
+
+        if (input.classList.contains("invalid")) {
+            validateStudentField(input);
+        }
+
+    });
+
+});
 
 
 // ==========================================
@@ -169,6 +367,34 @@ studentForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
+    // VALIDATE ALL FIELDS
+
+    let isValid = true;
+
+    formInputs.forEach(function(input) {
+
+        const fieldIsValid = validateStudentField(input);
+
+        if (!fieldIsValid) {
+            isValid = false;
+        }
+
+    });
+
+    // STOP IF ANY FIELD IS INVALID
+
+    if (!isValid) {
+
+        const firstInvalidField = studentForm.querySelector(".invalid");
+
+        if (firstInvalidField) {
+            firstInvalidField.focus();
+        }
+
+        return;
+
+    }
+
     const name = nameInput.value.trim();
     const roll = rollInput.value.trim();
     const course = courseInput.value.trim();
@@ -176,51 +402,8 @@ studentForm.addEventListener("submit", function(event) {
     const admissionYear = admissionYearInput.value.trim();
     const email = emailInput.value.trim();
 
-    if (!name || !roll || !course || !gender || !admissionYear || !email) {
 
-        alert("Please fill in all fields correctly!");
-        return;
-
-    }
-
-    // VALIDATE ADMISSION YEAR
-
-    const year = Number(admissionYear);
-
-    if (
-        !/^\d{4}$/.test(admissionYear) ||
-        year < 2000 ||
-        year > currentYear
-    ) {
-
-        alert(
-            "Please enter a valid admission year between 2000 and " +
-            currentYear + "."
-        );
-
-        admissionYearInput.focus();
-
-        return;
-
-    }
-
-    // CHECK DUPLICATE ROLL NUMBER
-
-    const duplicate = students.find(function(student) {
-
-        return (
-            String(student.roll).toLowerCase() === roll.toLowerCase() &&
-            String(student.roll) !== String(editRoll)
-        );
-
-    });
-
-    if (duplicate) {
-
-        alert("A student with this roll number already exists!");
-        return;
-
-    }
+    // CREATE STUDENT OBJECT
 
     const student = {
         name: name,
@@ -230,6 +413,9 @@ studentForm.addEventListener("submit", function(event) {
         admissionYear: admissionYear,
         email: email
     };
+
+
+    // ADD OR UPDATE STUDENT
 
     if (editRoll === null) {
 
@@ -249,9 +435,17 @@ studentForm.addEventListener("submit", function(event) {
 
     }
 
+
+    // SAVE AND REFRESH
+
     saveStudents();
 
     studentForm.reset();
+
+// Generate the next available roll number
+rollInput.value = generateRollNumber();
+
+clearFormValidation();
 
     submitBtn.textContent = "Add Student";
     cancelBtn.style.display = "none";
@@ -286,6 +480,8 @@ function editStudent(roll) {
     admissionYearInput.value = student.admissionYear || "";
     emailInput.value = student.email;
 
+    clearFormValidation();
+
     editRoll = roll;
 
     submitBtn.textContent = "Update Student";
@@ -310,6 +506,11 @@ function cancelEdit() {
     editRoll = null;
 
     studentForm.reset();
+
+    // Generate the next available roll number
+    rollInput.value = generateRollNumber();
+
+    clearFormValidation();
 
     submitBtn.textContent = "Add Student";
     cancelBtn.style.display = "none";
@@ -1110,18 +1311,26 @@ importFile.addEventListener("change", function() {
             .split(/\r?\n/);
 
         let importedCount = 0;
+        let failedCount = 0;
 
-        rows.slice(1).forEach(function(row) {
+        const errors = [];
+
+        const importedRolls = new Set(
+            students.map(student =>
+                String(student.roll).toLowerCase()
+            )
+        );
+
+        rows.slice(1).forEach(function(row, index) {
 
             if (!row.trim()) return;
 
+            const rowNumber = index + 2;
             const values = parseCSVRow(row);
 
-            if (values.length < 4) return;
-
-            const name = values[0].trim();
-            const roll = values[1].trim();
-            const course = values[2].trim();
+            const name = (values[0] || "").trim();
+            const roll = (values[1] || "").trim();
+            const course = (values[2] || "").trim();
 
             let gender = "";
             let admissionYear = "";
@@ -1129,46 +1338,111 @@ importFile.addEventListener("change", function() {
 
             if (values.length >= 6) {
 
-                gender = values[3].trim();
-                admissionYear = values[4].trim();
-                email = values[5].trim();
+                gender = (values[3] || "").trim();
+                admissionYear = (values[4] || "").trim();
+                email = (values[5] || "").trim();
 
             } else if (values.length === 5) {
 
-                admissionYear = values[3].trim();
-                email = values[4].trim();
+                admissionYear = (values[3] || "").trim();
+                email = (values[4] || "").trim();
 
             } else {
 
-                email = values[3].trim();
+                email = (values[3] || "").trim();
 
             }
 
-            if (!name || !roll || !course || !email) return;
+            const rowErrors = [];
 
-            const duplicate = students.some(function(student) {
+            // NAME VALIDATION
 
-                return String(student.roll).toLowerCase() ===
-                       roll.toLowerCase();
+            if (!name) {
+                rowErrors.push("Student name is missing");
+            } else if (name.length < 3) {
+                rowErrors.push("Student name must have at least 3 characters");
+            }
 
+            // ROLL VALIDATION
+
+            if (!roll) {
+                rowErrors.push("Roll number is missing");
+            } else if (roll.length < 2) {
+                rowErrors.push("Roll number is too short");
+            }
+
+            // COURSE VALIDATION
+
+            if (!course) {
+                rowErrors.push("Course is missing");
+            } else if (course.length < 2) {
+                rowErrors.push("Course must have at least 2 characters");
+            }
+
+            // EMAIL VALIDATION
+
+            if (!email) {
+                rowErrors.push("Email is missing");
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                rowErrors.push("Invalid email address");
+            }
+
+            // ADMISSION YEAR VALIDATION
+
+            if (admissionYear) {
+
+                const year = Number(admissionYear);
+
+                if (
+                    !/^\d{4}$/.test(admissionYear) ||
+                    year < 2000 ||
+                    year > new Date().getFullYear()
+                ) {
+                    rowErrors.push("Invalid admission year");
+                }
+
+            }
+
+            // DUPLICATE ROLL NUMBER CHECK
+
+            const rollKey = roll.toLowerCase();
+
+            if (roll && importedRolls.has(rollKey)) {
+                rowErrors.push("Duplicate roll number");
+            }
+
+            // REJECT INVALID ROWS
+
+            if (rowErrors.length > 0) {
+
+                failedCount++;
+
+                errors.push(
+                    "Row " + rowNumber + ": " + rowErrors.join(", ")
+                );
+
+                return;
+
+            }
+
+            // ADD VALID STUDENT
+
+            students.push({
+                name: name,
+                roll: roll,
+                course: course,
+                gender: gender,
+                admissionYear: admissionYear,
+                email: email
             });
 
-            if (!duplicate) {
+            importedRolls.add(rollKey);
 
-                students.push({
-                    name: name,
-                    roll: roll,
-                    course: course,
-                    gender: gender,
-                    admissionYear: admissionYear,
-                    email: email
-                });
-
-                importedCount++;
-
-            }
+            importedCount++;
 
         });
+
+        // SAVE AND REFRESH
 
         saveStudents();
 
@@ -1180,7 +1454,21 @@ importFile.addEventListener("change", function() {
         updateCourseOptions();
         displayFilteredStudents();
 
-        alert(importedCount + " student(s) imported successfully!");
+        // IMPORT SUMMARY
+
+        let message =
+            "IMPORT SUMMARY\n\n" +
+            "Successfully imported: " + importedCount + "\n" +
+            "Failed rows: " + failedCount;
+
+        if (errors.length > 0) {
+
+            message += "\n\nERROR DETAILS:\n\n" +
+                errors.join("\n\n");
+
+        }
+
+        alert(message);
 
         importFile.value = "";
 
@@ -1217,6 +1505,8 @@ clearAllBtn.addEventListener("click", function() {
         editRoll = null;
 
         studentForm.reset();
+
+        clearFormValidation();
 
         submitBtn.textContent = "Add Student";
         cancelBtn.style.display = "none";
@@ -1745,16 +2035,75 @@ updateCourseOptions();
 
 displayFilteredStudents();
 
-
 // ==========================================
-// SIDEBAR OPEN AND CLOSE
+// RESPONSIVE SIDEBAR TOGGLE
 // ==========================================
 
 const sidebarToggle = document.getElementById("sidebarToggle");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
 const appLayout = document.querySelector(".app-layout");
 
+function isMobile() {
+    return window.matchMedia("(max-width: 850px)").matches;
+}
+
+// HAMBURGER BUTTON
 sidebarToggle.addEventListener("click", function() {
 
-    appLayout.classList.toggle("sidebar-closed");
+    if (isMobile()) {
+
+        // Remove desktop collapsed mode
+        appLayout.classList.remove("sidebar-closed");
+
+        // Open or close mobile sidebar
+        appLayout.classList.toggle("sidebar-open");
+
+    } else {
+
+        // Remove mobile slide-out mode
+        appLayout.classList.remove("sidebar-open");
+
+        // Collapse or expand desktop sidebar
+        appLayout.classList.toggle("sidebar-closed");
+
+    }
+
+});
+
+// CLOSE MOBILE SIDEBAR
+function closeSidebar() {
+    appLayout.classList.remove("sidebar-open");
+}
+
+// OVERLAY CLICK
+sidebarOverlay.addEventListener("click", closeSidebar);
+
+// NAVIGATION CLICK
+navigationButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        if (isMobile()) {
+            closeSidebar();
+        }
+
+    });
+
+});
+
+// ESCAPE KEY
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeSidebar();
+    }
+
+});
+
+// CLEAN UP WHEN SCREEN SIZE CHANGES
+window.addEventListener("resize", function() {
+
+    appLayout.classList.remove("sidebar-open");
+    appLayout.classList.remove("sidebar-closed");
 
 });
