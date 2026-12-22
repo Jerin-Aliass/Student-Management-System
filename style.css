@@ -344,11 +344,13 @@ button {
 }
 
 .header-title h1 {
+    font-family: 'Poppins', sans-serif;
     color: #ffffff;
 
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    line-height: 1.3;
 
     margin-bottom: 8px;
 }
@@ -1667,9 +1669,9 @@ footer strong {
     }
 
     .header-title h1 {
-        font-size: 23px;
-    }
-
+    font-size: 23px;
+    letter-spacing: -0.5px;
+}
     .header-title p {
         font-size: 13px;
     }
@@ -1717,10 +1719,10 @@ footer strong {
         gap: 12px;
     }
 
-    .header-title h1 {
-        font-size: 21px;
-    }
-
+   .header-title h1 {
+    font-size: 20px;
+    letter-spacing: -0.4px;
+}
     .header-title p {
         font-size: 12px;
     }
