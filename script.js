@@ -120,9 +120,10 @@ function generateRollNumber() {
 rollInput.value = generateRollNumber();
 
 
-// ==========================================
 // DASHBOARD CHART VARIABLES
-// ==========================================
+
+Chart.defaults.animation.duration = 1200;
+Chart.defaults.animation.easing = "easeOutQuart";
 
 let courseChart = null;
 let admissionChart = null;
@@ -205,11 +206,7 @@ function validateStudentField(input) {
 
             error = "Roll number is required.";
 
-        } else if (value.length < 2) {
-
-            error = "Roll number must contain at least 2 characters.";
-
-        } else {
+        
 
             const duplicate = students.find(function(student) {
 
@@ -335,9 +332,23 @@ navigationButtons.forEach(function(button) {
 
         button.classList.add("active");
 
-        if (pageId === "dashboardPage") {
-            updateDashboard();
-        }
+if (pageId === "dashboardPage") {
+
+    updateDashboard();
+
+    replayDashboardAnimations();
+
+    animateCounter(totalStudents, students.length);
+
+    const courses = new Set(
+        students.map(student =>
+            String(student.course).trim().toLowerCase()
+        )
+    );
+
+    animateCounter(totalCourses, courses.size);
+
+}
 
         if (pageId === "filterPage") {
             updateCourseOptions();
@@ -969,11 +980,17 @@ function updateDashboardCharts() {
                     }]
                 },
 
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
+               options: {
+    responsive: true,
+    maintainAspectRatio: false,
 
-                    scales: {
+    plugins: {
+        legend: {
+            display: false
+        }
+    },
+
+    scales: {
                         y: {
                             beginAtZero: true,
 
@@ -1090,7 +1107,59 @@ function updateDashboardCharts() {
 
 }
 
+// ==========================================
+// REPLAY DASHBOARD CHART ANIMATIONS
+// ==========================================
 
+function replayDashboardAnimations() {
+
+    [courseChart, admissionChart, genderChart].forEach(function(chart) {
+
+        if (chart) {
+            chart.reset();
+            chart.update();
+        }
+
+    });
+
+}
+// ==========================================
+// ANIMATE DASHBOARD COUNTERS
+// ==========================================
+
+function animateCounter(element, target) {
+
+    const duration = 1000;
+    const startTime = performance.now();
+
+    function updateCounter(currentTime) {
+
+        const progress = Math.min(
+            (currentTime - startTime) / duration,
+            1
+        );
+
+        const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+        element.textContent = Math.floor(target * easedProgress);
+
+        if (progress < 1) {
+
+            requestAnimationFrame(updateCounter);
+
+        } else {
+
+            element.textContent = target;
+
+        }
+
+    }
+
+    element.textContent = "0";
+
+    requestAnimationFrame(updateCounter);
+
+}
 // ==========================================
 // UPDATE DASHBOARD
 // ==========================================
