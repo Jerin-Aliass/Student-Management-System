@@ -477,7 +477,7 @@ h3 {
 .page-heading h1 {
     color: #172554;
     font-size: 29px;
-    font-weight: 800;
+    font-weight: 1000;
     margin-bottom: 8px;
     letter-spacing: -0.5px;
 }
@@ -2150,59 +2150,4 @@ footer strong {
         transform: none;
     }
 
-}
-/* ==========================================
-   PERFECTLY CENTERED HEADER TITLE
-========================================== */
-
-.main-header .header-top {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-}
-
-.main-header .header-title {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-
-    width: max-content;
-    max-width: calc(100% - 100px);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.main-header .header-title h1 {
-    font-family: 'Poppins', sans-serif;
-    font-size: 32px;
-    font-weight: 900;
-    letter-spacing: 0.5px;
-    text-align: center;
-}
-
-.main-header .header-title p {
-    text-align: center;
-    letter-spacing: 1px;
-}
-
-.main-header .menu-toggle {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-@media (max-width: 600px) {
-    .main-header .header-title h1 {
-        font-size: 19px;
-    }
-
-    .main-header .header-title p {
-        font-size: 10px;
-    }
 }
