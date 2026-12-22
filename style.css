@@ -1971,17 +1971,15 @@ footer strong {
 
 @media (max-width: 600px) {
 
-    .page-header {
+    .main-header {
         width: 100%;
-        max-width: 100%;
+        margin: 0;
         box-sizing: border-box;
-        margin-left: 0;
-        margin-right: 0;
     }
 
     .main-content {
-        padding-left: 10px;
-        padding-right: 10px;
+        padding: 0;
+        width: 100%;
     }
 
 }
